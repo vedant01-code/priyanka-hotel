@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hotel Priyanka – Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --dark: #111;
+      --card-bg: #1a1a1a;
+      --red: #c0392b;
+      --deep-red: #8b0000;
+      --green: #2d6a4f;
+      --light: #f5f0e8;
+      --text-muted: #aaa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--dark); color: var(--light); font-family: 'Poppins', sans-serif; min-height: 100vh; }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(160deg, #8b0000 0%, #c0392b 40%, #8b0000 100%);
+      text-align: center;
+      padding: 28px 20px 24px;
+      border-bottom: 3px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse at 0% 100%, rgba(0,0,0,0.3) 0%, transparent 50%);
+    }
+    header::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255,255,255,0.03) 10px,
+        rgba(255,255,255,0.03) 20px
+      );
+    }
+
+    .header-top {
+      position: relative; z-index: 2;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .logo-wrap {
+      position: relative; z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .logo-circle {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      overflow: hidden;
+      background: #222;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 0 20px rgba(201,168,76,0.4), 0 0 40px rgba(0,0,0,0.5);
+      flex-shrink: 0;
+    }
+    .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+    .hotel-name-wrap { text-align: left; }
+    .hotel-sub { font-size: 0.65rem; color: rgba(255,255,255,0.6); letter-spacing: 2px; text-transform: uppercase; }
+    .hotel-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #fff;
+      line-height: 1;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+    .hotel-name span { color: var(--gold); }
+    .hotel-tagline { font-size: 0.7rem; color: rgba(255,255,255,0.7); margin-top: 2px; }
+
+    /* CONTACT STRIP */
+    .contact-strip {
+      position: relative; z-index: 2;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .contact-card {
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 8px;
+      padding: 6px 12px;
+      text-align: center;
+    }
+    .contact-card .owner { font-size: 0.65rem; color: var(--gold); font-weight: 600; letter-spacing: 0.5px; }
+    .contact-card .phone { font-size: 0.72rem; color: #fff; margin-top: 2px; }
+
+    /* ADDRESS */
+    .address-bar {
+      position: relative; z-index: 2;
+      margin-top: 10px;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* TAGS */
+    .tags { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; position: relative; z-index: 2; }
+    .tag { font-size: 0.65rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase; }
+    .tag.veg { background: var(--green); color: #fff; }
+    .tag.nonveg { background: #333; color: #fff; border: 1px solid #555; }
+    .tag.permit { background: rgba(201,168,76,0.2); color: var(--gold); border: 1px solid var(--gold); }
+
+    .table-banner { background: #1c1c1c; border-bottom: 1px solid #333; text-align: center; padding: 10px; font-size: 0.8rem; color: var(--gold); letter-spacing: 1px; }
+
+    /* FILTER */
+    .filter-bar { display: flex; overflow-x: auto; gap: 8px; padding: 14px 16px; background: #161616; border-bottom: 1px solid #2a2a2a; scrollbar-width: none; }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-btn { flex-shrink: 0; padding: 6px 16px; border-radius: 20px; border: 1px solid #444; background: transparent; color: #ccc; font-family: 'Poppins', sans-serif; font-size: 0.75rem; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .filter-btn.active, .filter-btn:hover { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 600; }
+
+    /* SECTIONS */
+    .menu-section { padding: 0 14px 10px; }
+    .section-header { display: flex; align-items: center; gap: 10px; padding: 18px 0 10px; }
+    .section-header h2 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); white-space: nowrap; }
+    .section-line { flex: 1; height: 1px; background: linear-gradient(to right, var(--gold), transparent); }
+    .section-badge { font-size: 0.6rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: 1px; }
+    .badge-veg { background: var(--green); color: #fff; }
+    .badge-nonveg { background: var(--red); color: #fff; }
+    .badge-both { background: #555; color: #fff; }
+
+    /* ITEM CARD */
+    .item-card { background: var(--card-bg); border: 1px solid #2a2a2a; border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .dot.veg { border: 2px solid var(--green); }
+    .dot.veg::after { content:''; display:block; width:6px; height:6px; border-radius:50%; background:var(--green); }
+    .dot.nonveg { border: 2px solid var(--red); }
+    .dot.nonveg::after { content:''; display:block; width:6px; height:6px; border-radius:50%; background:var(--red); }
+    .item-info { flex: 1; min-width: 0; }
+    .item-name { font-size: 0.85rem; font-weight: 500; color: #eee; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-price { font-size: 0.8rem; font-weight: 600; color: var(--gold); margin-top: 2px; }
+    .add-btn { background: transparent; border: 1.5px solid var(--gold); color: var(--gold); border-radius: 6px; padding: 8px 16px; font-family: 'Poppins', sans-serif; font-size: 0.8rem; font-weight: 600; cursor: pointer; flex-shrink: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .add-btn.added { background: var(--gold); color: #111; }
+
+    /* FLOATING CART */
+    #cartFloat {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #111;
+      border: none;
+      border-radius: 50px;
+      padding: 16px 32px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      z-index: 9999;
+      box-shadow: 0 4px 24px rgba(201,168,76,0.5);
+      cursor: pointer;
+      width: 88%;
+      max-width: 380px;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    /* NOTIFICATION BANNER */
+    #orderNotif {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      z-index: 99999;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      width: 90%;
+      max-width: 380px;
+      text-align: center;
+      animation: slideDown 0.3s ease;
+    }
+    @keyframes slideDown {
+      from { top: -60px; opacity: 0; }
+      to { top: 16px; opacity: 1; }
+    }
+
+    /* CART MODAL */
+    #cartModal {
+      position: fixed; inset: 0; z-index: 99999;
+      background: rgba(0,0,0,0.85);
+      display: none; flex-direction: column;
+    }
+    #cartModal.open { display: flex; }
+    .cart-sheet { background: #1a1a1a; margin-top: auto; border-radius: 20px 20px 0 0; padding: 20px; max-height: 80vh; overflow-y: auto; }
+    .cart-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .cart-close { background:none; border:none; color:#aaa; font-size:1.8rem; cursor:pointer; line-height:1; padding: 0 4px; -webkit-tap-highlight-color: transparent; }
+    .cart-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #2a2a2a; }
+    .cart-item-name { flex:1; font-size:0.85rem; color:#eee; }
+    .qty-ctrl { display:flex; align-items:center; gap:8px; }
+    .qty-btn { width:32px; height:32px; border-radius:50%; border:1.5px solid var(--gold); background:transparent; color:var(--gold); font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .qty-num { font-size:0.85rem; color:#eee; min-width:20px; text-align:center; }
+    .cart-item-price { font-size:0.85rem; font-weight:600; color:var(--gold); min-width:52px; text-align:right; }
+    .cart-total { display:flex; justify-content:space-between; padding: 14px 0 6px; font-weight:700; font-size:0.95rem; color:var(--gold); }
+    .table-input-wrap { margin-bottom:14px; }
+    .table-input-wrap label { font-size:0.78rem; color:#aaa; display:block; margin-bottom:4px; }
+    .table-input-wrap input { width:100%; padding:10px 12px; background:#111; border:1px solid #444; border-radius:6px; color:#eee; font-family:'Poppins',sans-serif; font-size:1rem; }
+    .place-order-btn { width:100%; padding:16px; background:var(--gold); color:#111; border:none; border-radius:10px; font-family:'Poppins',sans-serif; font-size:1rem; font-weight:700; cursor:pointer; margin-top:10px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .success-msg { display:none; text-align:center; padding:30px 20px; }
+    .success-msg .check { font-size:3rem; }
+    .success-msg h3 { font-family:'Playfair Display',serif; color:var(--gold); margin:10px 0 6px; }
+    .success-msg p { font-size:0.82rem; color:#aaa; }
+    .menu-section.hidden { display: none; }
+    .aps-note { font-size:0.7rem; color:#777; }
+  </style>
+</head>
+<body>
+
+<!-- NOTIFICATION BANNER -->
+<div id="orderNotif"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">नावाला आणि चवीला · फक्त एकच नाव</div>
+
+  <div class="logo-wrap">
+    <div class="logo-circle">
+      <img src="assets/logo.png" alt="Hotel Priyanka" onerror="this.parentElement.innerHTML='🍽️'">
+    </div>
+    <div class="hotel-name-wrap">
+      <div class="hotel-sub">Welcome to</div>
+      <div class="hotel-name">Hotel <span>Priyanka</span></div>
+      <div class="hotel-tagline">अँड फॅमिली रेस्टॉरंट · Permit Room</div>
+    </div>
+  </div>
+
+  <div class="contact-strip">
+    <div class="contact-card">
+      <div class="owner">Ravindra (John) Mhaske</div>
+      <div class="phone">📞 9209693603 / 832 949 9089</div>
+    </div>
+    <div class="contact-card">
+      <div class="owner">Mahesh Mhaske</div>
+      <div class="phone">📞 9822808883 / 9370996389</div>
+    </div>
+  </div>
+
+  <div class="address-bar">
+    📍 Mahad-Bhor, Pune Highway, Mu. Pimpaldari, Post Bhave
+  </div>
+
+  <div class="tags">
+    <span class="tag veg">Veg</span>
+    <span class="tag nonveg">Non-Veg</span>
+    <span class="tag permit">Permit Room</span>
+    <span class="tag veg">Gavran Special</span>
+  </div>
+</header>
+
+<div class="table-banner">📍 Scan & Order from your table</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterSection('all',this)">All</button>
+  <button class="filter-btn" onclick="filterSection('snacks',this)">Snacks Veg</button>
+  <button class="filter-btn" onclick="filterSection('nonveg-starters',this)">Non-Veg Starters</button>
+  <button class="filter-btn" onclick="filterSection('kabab',this)">Kabab</button>
+  <button class="filter-btn" onclick="filterSection('main-veg',this)">Main Course Veg</button>
+  <button class="filter-btn" onclick="filterSection('main-chicken',this)">Chicken</button>
+  <button class="filter-btn" onclick="filterSection('mutton',this)">Mutton</button>
+  <button class="filter-btn" onclick="filterSection('roti',this)">Roti</button>
+  <button class="filter-btn" onclick="filterSection('chinese',this)">Chinese</button>
+  <button class="filter-btn" onclick="filterSection('rice',this)">Rice & Biryani</button>
+  <button class="filter-btn" onclick="filterSection('thali',this)">Thali</button>
+  <button class="filter-btn" onclick="filterSection('fish',this)">Fish</button>
+</div>
+
+<div class="menu-section" data-cat="snacks"><div class="section-header"><h2>Snacks Veg</h2><span class="section-badge badge-veg">VEG</span><div class="section-line"></div></div><div id="items-snacks"></div></div>
+<div class="menu-section" data-cat="nonveg-starters"><div class="section-header"><h2>Non-Veg Starters</h2><span class="section-badge badge-nonveg">NON-VEG</span><div class="section-line"></div></div><div id="items-nonveg-starters"></div></div>
+<div class="menu-section" data-cat="kabab"><div class="section-header"><h2>Kabab</h2><span class="section-badge badge-both">VEG & NON-VEG</span><div class="section-line"></div></div><div id="items-kabab"></div></div>
+<div class="menu-section" data-cat="main-veg"><div class="section-header"><h2>Indian Main Course (Veg)</h2><span class="section-badge badge-veg">VEG</span><div class="section-line"></div></div><div id="items-main-veg"></div></div>
+<div class="menu-section" data-cat="main-chicken"><div class="section-header"><h2>Non-Veg Main Course – Chicken</h2><span class="section-badge badge-nonveg">NON-VEG</span><div class="section-line"></div></div><div id="items-main-chicken"></div></div>
+<div class="menu-section" data-cat="mutton"><div class="section-header"><h2>Mutton Special</h2><span class="section-badge badge-nonveg">NON-VEG</span><div class="section-line"></div></div><div id="items-mutton"></div></div>
+<div class="menu-section" data-cat="roti"><div class="section-header"><h2>Roti / Bread</h2><span class="section-badge badge-veg">VEG</span><div class="section-line"></div></div><div id="items-roti"></div></div>
+<div class="menu-section" data-cat="chinese"><div class="section-header"><h2>Chinese</h2><span class="section-badge badge-both">VEG & NON-VEG</span><div class="section-line"></div></div><div id="items-chinese"></div></div>
+<div class="menu-section" data-cat="rice"><div class="section-header"><h2>Rice, Pulav & Biryani</h2><span class="section-badge badge-both">VEG & NON-VEG</span><div class="section-line"></div></div><div id="items-rice"></div></div>
+<div class="menu-section" data-cat="thali"><div class="section-header"><h2>Thali</h2><span class="section-badge badge-both">VEG & NON-VEG</span><div class="section-line"></div></div><div id="items-thali"></div></div>
+<div class="menu-section" data-cat="fish"><div class="section-header"><h2>Fish</h2><span class="section-badge badge-nonveg">NON-VEG</span><div class="section-line"></div></div><div id="items-fish"></div></div>
+
+<div style="height:100px"></div>
+
+<button id="cartFloat" onclick="openCart()">🛒 <span id="cartCount">0 items</span> &nbsp;·&nbsp; View Order</button>
+
+<div id="cartModal">
+  <div style="flex:1" onclick="closeCart()"></div>
+  <div class="cart-sheet">
+    <div class="cart-title">
+      Your Order
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <div class="table-input-wrap">
+      <label>Table Number</label>
+      <input type="text" id="tableNum" placeholder="e.g. Table 5" />
+    </div>
+    <button class="place-order-btn" onclick="placeOrder()">Place Order & Pay 💳</button>
+    <div class="success-msg" id="successMsg">
+      <div class="check">✅</div>
+      <h3>Order Placed!</h3>
+      <p>Your order has been sent to the kitchen.<br>We'll notify you when it's ready!</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const courseMap = {
+  snacks:'🥗 Starter','nonveg-starters':'🥗 Starter',kabab:'🥗 Starter',
+  'main-veg':'🍛 Main Course','main-chicken':'🍛 Main Course',mutton:'🍛 Main Course',
+  roti:'🍚 Rice & Bread',chinese:'🍛 Main Course',rice:'🍚 Rice & Bread',
+  thali:'🍛 Main Course',fish:'🍛 Main Course'
+};
+
+const menuData = {
+  snacks:[
+    {name:"Finger Chips",price:100,type:"veg"},{name:"Kaju Fry",price:200,type:"veg"},
+    {name:"Paneer Pakoda",price:240,type:"veg"},{name:"Chana Oil Fry",price:140,type:"veg"},
+    {name:"Chana Garlic",price:200,type:"veg"},{name:"Garlic Fry",price:150,type:"veg"},
+    {name:"Chana Koliwada",price:230,type:"veg"},{name:"Veg Papad Roll",price:160,type:"veg"},
+    {name:"Veg Pakoda",price:200,type:"veg"},{name:"Veg Parotha",price:170,type:"veg"},
+    {name:"Roasted Papad",price:20,type:"veg"},{name:"Masala Papad",price:40,type:"veg"},
+    {name:"Schezwan Chutney",price:20,type:"veg"},{name:"Mugdal Special",price:40,type:"veg"},
+    {name:"Chana Koliwada Garlic",price:250,type:"veg"},{name:"Fry Papad",price:30,type:"veg"},
+  ],
+  "nonveg-starters":[
+    {name:"Omlet",price:50,type:"nonveg"},{name:"Egg Burji",price:60,type:"nonveg"},
+    {name:"Egg Pakoda",price:120,type:"nonveg"},{name:"Egg Boil",price:30,type:"nonveg"},
+    {name:"Egg Oil Dry",price:80,type:"nonveg"},{name:"Chicken Pakoda",price:200,type:"nonveg"},
+    {name:"Chicken Papad Roll",price:200,type:"nonveg"},{name:"Chicken Oil Dry",price:150,type:"nonveg"},
+    {name:"Liver Petha Oil Fry",price:160,type:"nonveg"},{name:"Liver Petha Masala",price:220,type:"nonveg"},
+    {name:"Vajri Fry",price:300,type:"nonveg"},
+  ],
+  kabab:[
+    {name:"Pahadi Kabab",price:310,type:"nonveg"},{name:"Chicken Kalimiri Kabab",price:350,type:"nonveg"},
+    {name:"Rosali Kabab",price:380,type:"nonveg"},{name:"Chicken Ratali Kabab",price:340,type:"nonveg"},
+    {name:"Chicken Banjara Kabab",price:320,type:"nonveg"},{name:"Chicken Tangdi Kabab",price:270,type:"nonveg"},
+    {name:"Chicken Lasomi Kabab",price:330,type:"nonveg"},{name:"Chicken Malai Kabab",price:400,type:"nonveg"},
+    {name:"Chicken Seekh Kabab",price:330,type:"nonveg"},{name:"Chicken Tandoori (Half)",price:240,type:"nonveg"},
+    {name:"Chicken Tandoori (Full)",price:450,type:"nonveg"},{name:"Chicken Tikka",price:300,type:"nonveg"},
+    {name:"Chicken Tandoori Lollipoe (Half)",price:220,type:"nonveg"},{name:"Chicken Tandoori Lollipoe (Full)",price:400,type:"nonveg"},
+    {name:"Harabhra Kabab",price:250,type:"nonveg"},{name:"Paneer Tikka",price:300,type:"veg"},
+    {name:"Chicken Reshmi Kabab",price:380,type:"nonveg"},{name:"Dilkhush Kabab",price:450,type:"veg"},
+    {name:"Chicken Dudhiya Kabab",price:320,type:"nonveg"},{name:"Chicken Sizzler Kabab (Half)",price:350,type:"nonveg"},
+    {name:"Chicken Sizzler Kabab (Full)",price:700,type:"nonveg"},{name:"Chicken Angara Kabab",price:400,type:"nonveg"},
+    {name:"Chicken Garlic Kabab",price:250,type:"nonveg"},{name:"Chicken Cheese Kabab",price:250,type:"nonveg"},
+  ],
+  "main-veg":[
+    {name:"Priyanka Spl Dish",price:800,type:"veg"},{name:"Veg Maratha",price:260,type:"veg"},
+    {name:"Veg Handi (Half)",price:390,type:"veg"},{name:"Veg Handi (Full)",price:520,type:"veg"},
+    {name:"Veg Handi Kolhapuri (Half)",price:420,type:"veg"},{name:"Veg Handi Kolhapuri (Full)",price:540,type:"veg"},
+    {name:"Veg Makhanwala",price:250,type:"veg"},{name:"Veg Maharaja",price:280,type:"veg"},
+    {name:"Veg Kolhapuri",price:250,type:"veg"},{name:"Veg Kadhai",price:290,type:"veg"},
+    {name:"Veg Kadhai Kolhapuri",price:310,type:"veg"},{name:"Mix Veg",price:250,type:"veg"},
+    {name:"Paneer Kadhai",price:340,type:"veg"},{name:"Paneer Handi (Half)",price:400,type:"veg"},
+    {name:"Paneer Handi (Full)",price:650,type:"veg"},{name:"Paneer Mutter Masala",price:300,type:"veg"},
+    {name:"Paneer Burji",price:250,type:"veg"},{name:"Paneer Makhanwala",price:290,type:"veg"},
+    {name:"Paneer Tikka Masala",price:310,type:"veg"},{name:"Paneer Mashroom Masala",price:310,type:"veg"},
+    {name:"Kaju Paneer Masala",price:300,type:"veg"},{name:"Kaju Mutter Masala",price:290,type:"veg"},
+    {name:"Kaju Mutter Paneer",price:320,type:"veg"},{name:"Kaju Masala",price:300,type:"veg"},
+    {name:"Mashroom Mutter Masala",price:260,type:"veg"},{name:"Mashroom Masala",price:250,type:"veg"},
+    {name:"Paneer Masala",price:280,type:"veg"},{name:"Chana Masala",price:200,type:"veg"},
+    {name:"Aloo Mutter",price:200,type:"veg"},{name:"Green Peas Masala",price:200,type:"veg"},
+    {name:"Dal Fry",price:110,type:"veg"},{name:"Dal Tadka",price:130,type:"veg"},
+    {name:"Dal Kolhapuri",price:140,type:"veg"},{name:"Grevy",price:100,type:"veg"},
+    {name:"Veg Toofani",price:450,type:"veg"},{name:"Veg Angara",price:380,type:"veg"},
+  ],
+  "main-chicken":[
+    {name:"Priyanka Special Dish",price:900,type:"nonveg"},{name:"Chicken Mumtaj Masala",price:400,type:"nonveg"},
+    {name:"Chicken Lazeez",price:300,type:"nonveg"},{name:"Chicken Handi Malvani (Half)",price:450,type:"nonveg"},
+    {name:"Chicken Handi Malvani (Full)",price:700,type:"nonveg"},{name:"Chicken Pasanda",price:350,type:"nonveg"},
+    {name:"Chicken Patiyala",price:400,type:"nonveg"},{name:"Chicken Handi (Half)",price:380,type:"nonveg"},
+    {name:"Chicken Handi (Full)",price:550,type:"nonveg"},{name:"Chicken Maratha",price:280,type:"nonveg"},
+    {name:"Chicken Kadhai",price:260,type:"nonveg"},{name:"Chicken Kadhai Kolhapuri",price:330,type:"nonveg"},
+    {name:"Chicken Rampuri",price:450,type:"nonveg"},{name:"Butter Chicken (Half)",price:350,type:"nonveg"},
+    {name:"Butter Chicken (Full)",price:580,type:"nonveg"},{name:"Chicken Kolhapuri",price:250,type:"nonveg"},
+    {name:"Chicken Masala",price:220,type:"nonveg"},{name:"Chicken Moghlai",price:280,type:"nonveg"},
+    {name:"Chicken Tawa",price:420,type:"nonveg"},{name:"Chicken Tikka Masala",price:400,type:"nonveg"},
+    {name:"Chicken Lapeta (Half)",price:450,type:"nonveg"},{name:"Chicken Lapeta (Full)",price:700,type:"nonveg"},
+    {name:"Chicken Sukha",price:350,type:"nonveg"},{name:"Egg Masala",price:150,type:"nonveg"},
+    {name:"Egg Kari",price:150,type:"nonveg"},{name:"Chicken Toofani",price:450,type:"nonveg"},
+    {name:"Chicken Angara",price:499,type:"nonveg"},{name:"Chicken Hyderabadi",price:380,type:"nonveg"},
+    {name:"Liver Feta Koliwada",price:180,type:"nonveg"},{name:"Liver Feta Tandoori Chicken",price:220,type:"nonveg"},
+    {name:"Murgh Musallam (Half)",price:600,type:"nonveg"},{name:"Murgh Musallam (Full)",price:900,type:"nonveg"},
+  ],
+  mutton:[
+    {name:"Priyanka Special Mutton",price:1050,type:"nonveg"},{name:"Mutton Handi (Half)",price:600,type:"nonveg"},
+    {name:"Mutton Handi (Full)",price:950,type:"nonveg"},{name:"Mutton Handi Kolhapuri (Half)",price:600,type:"nonveg"},
+    {name:"Mutton Handi Kolhapuri (Full)",price:950,type:"nonveg"},{name:"Mutton Lapeta (Half)",price:600,type:"nonveg"},
+    {name:"Mutton Lapeta (Full)",price:1000,type:"nonveg"},{name:"Mutton Maratha",price:380,type:"nonveg"},
+    {name:"Mutton Malvani (Half)",price:700,type:"nonveg"},{name:"Mutton Malvani (Full)",price:999,type:"nonveg"},
+    {name:"Mutton Suka",price:500,type:"nonveg"},{name:"Mutton Kadhai",price:410,type:"nonveg"},
+    {name:"Mutton Kadhai Kolhapuri",price:420,type:"nonveg"},{name:"Mutton Moglai",price:380,type:"nonveg"},
+    {name:"Mutton Kolhapuri",price:500,type:"nonveg"},{name:"Mutton Masala",price:330,type:"nonveg"},
+  ],
+  roti:[
+    {name:"Roti",price:20,type:"veg"},{name:"Butter Roti",price:25,type:"veg"},
+    {name:"Paratha",price:50,type:"veg"},{name:"Aloo Paratha",price:100,type:"veg"},
+    {name:"Butter Aloo Paratha",price:110,type:"veg"},{name:"Butter Paratha",price:60,type:"veg"},
+    {name:"Garlic Paratha",price:90,type:"veg"},{name:"Butter Garlic Paratha",price:100,type:"veg"},
+    {name:"Kulcha",price:60,type:"veg"},{name:"Butter Kulcha",price:70,type:"veg"},
+    {name:"Nan",price:40,type:"veg"},{name:"Butter Nan",price:50,type:"veg"},
+    {name:"Garlic Nan",price:60,type:"veg"},{name:"Butter Garlic Nan",price:70,type:"veg"},
+  ],
+  chinese:[
+    {name:"Chicken Crispy",price:300,type:"nonveg"},{name:"Chicken Chilli",price:250,type:"nonveg"},
+    {name:"Chicken 65",price:270,type:"nonveg"},{name:"Chicken Lollipop (Half)",price:140,type:"nonveg"},
+    {name:"Chicken Lollipop (Full)",price:200,type:"nonveg"},{name:"Chicken Lollipop Masala (Half)",price:170,type:"nonveg"},
+    {name:"Chicken Lollipop Masala (Full)",price:250,type:"nonveg"},{name:"Chicken Schezwan Fried Rice",price:200,type:"nonveg"},
+    {name:"Chicken Fried Rice (Half)",price:130,type:"nonveg"},{name:"Chicken Fried Rice (Full)",price:180,type:"nonveg"},
+    {name:"Egg Fried Rice (Half)",price:100,type:"nonveg"},{name:"Egg Fried Rice (Full)",price:150,type:"nonveg"},
+    {name:"Chicken Triple Rice",price:240,type:"nonveg"},{name:"Paneer Chilli (Dry)",price:240,type:"veg"},
+    {name:"Paneer Chilli (Gravy)",price:260,type:"veg"},{name:"Veg Crispy",price:200,type:"veg"},
+    {name:"Veg Manchurian (Dry/Gravy)",price:200,type:"veg"},{name:"Paneer 65",price:250,type:"veg"},
+    {name:"Veg Lollipop",price:180,type:"veg"},{name:"Veg Fried Rice (Half)",price:110,type:"veg"},
+    {name:"Veg Fried Rice (Full)",price:150,type:"veg"},{name:"Veg Shezwan Rice (Half)",price:120,type:"veg"},
+    {name:"Veg Shezwan Rice (Full)",price:160,type:"veg"},{name:"Veg Triple Rice",price:250,type:"veg"},
+    {name:"Tomato Soup",price:80,type:"veg"},{name:"Veg Manchow Soup",price:100,type:"veg"},
+    {name:"Veg Mashroom Soup",price:120,type:"veg"},{name:"Chicken Manchow Soup",price:120,type:"nonveg"},
+    {name:"Priyanka Hotel Special Fried Rice (Veg)",price:210,type:"veg"},
+    {name:"Priyanka Hotel Special Fried Rice (Non-Veg)",price:390,type:"nonveg"},
+  ],
+  rice:[
+    {name:"Mashroom Fried Rice",price:250,type:"veg"},{name:"Dal Khichadi",price:180,type:"veg"},
+    {name:"Steam Rice (Half)",price:80,type:"veg"},{name:"Steam Rice (Full)",price:120,type:"veg"},
+    {name:"Jeera Rice (Half)",price:100,type:"veg"},{name:"Jeera Rice (Full)",price:140,type:"veg"},
+    {name:"Veg Pulav",price:250,type:"veg"},{name:"Paneer Pulav",price:250,type:"veg"},
+    {name:"Green Peas Pulav",price:240,type:"veg"},{name:"Paneer Tikka Biryani",price:280,type:"veg"},
+    {name:"Veg Biryani (Half)",price:160,type:"veg"},{name:"Veg Biryani (Full)",price:220,type:"veg"},
+    {name:"Mutton Biryani (Half)",price:180,type:"nonveg"},{name:"Mutton Biryani (Full)",price:320,type:"nonveg"},
+    {name:"Chicken Biryani (Half)",price:120,type:"nonveg"},{name:"Chicken Biryani (Full)",price:240,type:"nonveg"},
+    {name:"Chicken Tikka Biryani (Half)",price:200,type:"nonveg"},{name:"Chicken Tikka Biryani (Full)",price:350,type:"nonveg"},
+    {name:"Chicken Hyderabadi Biryani (Half)",price:190,type:"nonveg"},{name:"Chicken Hyderabadi Biryani (Full)",price:340,type:"nonveg"},
+    {name:"Chicken Ran",price:800,type:"nonveg"},
+  ],
+  thali:[
+    {name:"Veg Rice Plate",price:180,type:"veg"},{name:"Special Veg Rice Plate",price:250,type:"veg"},
+    {name:"Mutton Thali",price:350,type:"nonveg"},{name:"Chicken Thali",price:250,type:"nonveg"},
+    {name:"Anda Masala Thali",price:180,type:"nonveg"},{name:"Anda Kari Thali",price:160,type:"nonveg"},
+  ],
+  fish:[
+    {name:"Pomfret Fry",price:0,type:"nonveg",aps:true},{name:"Pomfret Masala",price:0,type:"nonveg",aps:true},
+    {name:"Pomfret Tawa Fry",price:0,type:"nonveg",aps:true},{name:"Prawns Koliwada",price:0,type:"nonveg",aps:true},
+    {name:"Prawns Masala",price:0,type:"nonveg",aps:true},{name:"Prawns Fry",price:0,type:"nonveg",aps:true},
+    {name:"Surmai Fry",price:0,type:"nonveg",aps:true},{name:"Surmai Tawa Fry",price:0,type:"nonveg",aps:true},
+    {name:"Surmai Masala",price:0,type:"nonveg",aps:true},{name:"Surmai Kurry",price:0,type:"nonveg",aps:true},
+    {name:"Bangda Fry",price:0,type:"nonveg",aps:true},{name:"Bangda Masala",price:0,type:"nonveg",aps:true},
+    {name:"Bangda Tawa Fry",price:0,type:"nonveg",aps:true},{name:"Mandeli Fry",price:0,type:"nonveg",aps:true},
+    {name:"Mandeli Tawa Fry",price:0,type:"nonveg",aps:true},{name:"Bombil Fry",price:0,type:"nonveg",aps:true},
+    {name:"Bombil Tawa Fry",price:0,type:"nonveg",aps:true},{name:"Bombil Masala",price:0,type:"nonveg",aps:true},
+  ],
+};
+
+let cart = {};
+let currentOrderId = null;
+let notifInterval = null;
+
+function renderMenus() {
+  Object.keys(menuData).forEach(cat => {
+    const container = document.getElementById('items-' + cat);
+    if (!container) return;
+    menuData[cat].forEach((item, i) => {
+      const id = cat + '_' + i;
+      const priceStr = item.aps ? '<span class="aps-note">Price as per season</span>' : '₹' + item.price;
+      container.innerHTML += `
+        <div class="item-card">
+          <div class="dot ${item.type}"></div>
+          <div class="item-info">
+            <div class="item-name">${item.name}</div>
+            <div class="item-price">${priceStr}</div>
+          </div>
+          ${!item.aps ? `<button class="add-btn" id="btn_${id}" onclick="addToCart('${id}','${item.name}',${item.price},'${item.type}','${cat}')">Add</button>` : ''}
+        </div>`;
+    });
+  });
+}
+
+function addToCart(id, name, price, type, cat) {
+  if (cart[id]) { cart[id].qty++; }
+  else { cart[id] = { name, price, type, qty: 1, course: courseMap[cat] || '🍛 Main Course' }; }
+  const btn = document.getElementById('btn_' + id);
+  if (btn) { btn.textContent = 'Added ✓'; btn.classList.add('added'); }
+  updateCartBar();
+}
+
+function updateCartBar() {
+  const count = Object.values(cart).reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count + (count === 1 ? ' item' : ' items');
+  document.getElementById('cartFloat').style.display = count > 0 ? 'block' : 'none';
+}
+
+function openCart() {
+  renderCartItems();
+  document.getElementById('cartModal').style.display = 'flex';
+}
+
+function closeCart() {
+  document.getElementById('cartModal').style.display = 'none';
+}
+
+function renderCartItems() {
+  const container = document.getElementById('cartItems');
+  container.innerHTML = '';
+  let total = 0;
+  Object.keys(cart).forEach(id => {
+    const item = cart[id];
+    total += item.price * item.qty;
+    container.innerHTML += `
+      <div class="cart-item">
+        <span class="cart-item-name">${item.name}</span>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty('${id}',-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${id}',1)">+</button>
+        </div>
+        <span class="cart-item-price">₹${item.price * item.qty}</span>
+      </div>`;
+  });
+  document.getElementById('cartTotal').textContent = '₹' + total;
+}
+
+function changeQty(id, delta) {
+  cart[id].qty += delta;
+  if (cart[id].qty <= 0) {
+    delete cart[id];
+    const btn = document.getElementById('btn_' + id);
+    if (btn) { btn.textContent = 'Add'; btn.classList.remove('added'); }
+  }
+  updateCartBar();
+  renderCartItems();
+}
+
+function placeOrder() {
+  const table = document.getElementById('tableNum').value.trim();
+  if (!table) { alert('Please enter your table number.'); return; }
+  if (Object.keys(cart).length === 0) { alert('Your cart is empty.'); return; }
+
+  let itemsList = '';
+  let total = 0;
+  let courseGroups = {};
+
+  Object.values(cart).forEach(item => {
+    itemsList += item.name + ' x' + item.qty + ', ';
+    total += item.price * item.qty;
+    const course = item.course || '🍛 Main Course';
+    if (!courseGroups[course]) courseGroups[course] = [];
+    courseGroups[course].push(item.name + ' x' + item.qty);
+  });
+
+  // First save order to DB
+  const formData = new FormData();
+  formData.append('table', table);
+  formData.append('items', itemsList);
+  formData.append('total', total);
+  formData.append('course', JSON.stringify(courseGroups));
+
+  fetch('//priyankahotel.wuaze.com/order.php', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.text())
+  .then(response => {
+    if (response.includes('success')) {
+      const match = response.match(/id:(\d+)/);
+      if (match) {
+        currentOrderId = match[1];
+        startStatusCheck();
+      }
+
+      // Open Razorpay
+      const options = {
+        key: 'rzp_test_SndgFRvgSlWQJP',
+        amount: total * 100, // in paise
+        currency: 'INR',
+        name: 'Hotel Priyanka',
+        description: 'Table ' + table + ' Order',
+        image: 'assets/logo.png',
+        handler: function(response) {
+          // Payment successful
+          const payData = new FormData();
+          payData.append('razorpay_payment_id', response.razorpay_payment_id);
+          payData.append('order_id', currentOrderId);
+          payData.append('razorpay_signature', response.razorpay_signature || '');
+
+          fetch('//priyankahotel.wuaze.com/payment.php', {
+            method: 'POST',
+            body: payData
+          });
+
+          // Show success
+          document.getElementById('successMsg').style.display = 'block';
+          document.querySelector('.place-order-btn').style.display = 'none';
+          document.getElementById('cartItems').style.display = 'none';
+          document.querySelector('.cart-total').style.display = 'none';
+          document.querySelector('.table-input-wrap').style.display = 'none';
+          cart = {};
+          updateCartBar();
+          setTimeout(() => { closeCart(); }, 2000);
+        },
+        prefill: {
+          name: 'Guest',
+        },
+        theme: {
+          color: '#c9a84c'
+        }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+
+    } else {
+      alert('Something went wrong. Please try again.');
+    }
+  })
+  .catch(() => { alert('Network error. Please check your connection.'); });
+}
+
+function startStatusCheck() {
+  if (notifInterval) clearInterval(notifInterval);
+  notifInterval = setInterval(checkOrderStatus, 5000);
+}
+
+let lastNotifiedStatus = '';
+
+function checkOrderStatus() {
+  if (!currentOrderId) return;
+  fetch('//priyankahotel.wuaze.com/check_status.php?id=' + currentOrderId)
+    .then(res => res.json())
+    .then(data => {
+      if (data.course_status && data.course_status !== lastNotifiedStatus) {
+        lastNotifiedStatus = data.course_status;
+        showNotification(data.course_status);
+      }
+      if (data.status === 'done') {
+        clearInterval(notifInterval);
+        showNotification('🎉 All your orders are ready! Enjoy your meal!');
+      }
+    })
+    .catch(() => {});
+}
+
+function showNotification(message) {
+  const notif = document.getElementById('orderNotif');
+  notif.textContent = message;
+  notif.style.display = 'block';
+  setTimeout(() => { notif.style.display = 'none'; }, 6000);
+}
+
+function filterSection(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-section').forEach(s => {
+    if (cat === 'all' || s.dataset.cat === cat) s.classList.remove('hidden');
+    else s.classList.add('hidden');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderMenus();
+</script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+</html>
